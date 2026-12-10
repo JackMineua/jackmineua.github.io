@@ -1,280 +1,535 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mykhailo Denysenko</title>
+    <title>Mykhailo Denysenko — Fullstack Developer</title>
+    <meta name="description" content="Mykhailo Denysenko — 18 y.o. Fullstack Developer from Kyiv. TypeScript, Node.js, React, PostgreSQL, Redis, RabbitMQ, DevOps. Creator of VIDBIR SaaS.">
+    <meta property="og:title" content="Mykhailo Denysenko — Fullstack Developer">
+    <meta property="og:description" content="Production SaaS (VIDBIR — 90K+ LOC), national-scale Telegram analytics (NaftoRynok), real-time WebSocket systems & React Native apps.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jackmineua.github.io/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/2795a2be43.js" crossorigin="anonymous" defer></script>
     <script src="main.js" defer></script>
-    <script src="https://kit.fontawesome.com/2795a2be43.js" crossorigin="anonymous"></script>
-    <meta name="color-scheme" content="light" />
 </head>
 
 <body>
-    <nav class="nav">
-        <div class="nav-inner">
-            <a class="brand" href="#" data-ua="Михайло Денисенко" data-en="Mykhailo Denysenko"
-                data-ru="Михаил Денисенко">Михайло Денисенко</a>
-            <div class="nav-links">
-                <a href="#about" class="nav-link" data-ua="Про мене" data-en="About" data-ru="О себе">Про мене</a>
-                <a href="#portfolio" class="nav-link" data-ua="Портфоліо" data-en="Portfolio"
-                    data-ru="Портфолио">Портфоліо</a>
-                <a href="#contact" class="nav-link" data-ua="Контакти" data-en="Contact" data-ru="Контакты">Контакти</a>
-            </div>
-            <div class="lang">
-                <button class="lang-btn" data-lang="en">EN</button>
-                <!-- <button class="lang-btn" data-lang="ru">RU</button> -->
-                <button class="lang-btn active" data-lang="ua">UA</button>
+    <header class="top-bar" id="top-bar">
+        <div class="top-bar-inner">
+            <a class="brand" href="#hero" data-en="Mykhailo Denysenko" data-ua="Михайло Денисенко">Mykhailo Denysenko</a>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#projects" class="nav-link" data-en="Projects" data-ua="Проєкти">Projects</a>
+                <a href="#skills" class="nav-link" data-en="Skills" data-ua="Навички">Skills</a>
+                <a href="#about" class="nav-link" data-en="About" data-ua="Про мене">About</a>
+                <a href="#gallery" class="nav-link" data-en="Gallery" data-ua="Галерея">Gallery</a>
+                <a href="#contact" class="nav-link" data-en="Contact" data-ua="Контакти">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="segmented" role="group" aria-label="Language">
+                    <button type="button" class="seg-btn active" data-lang="en">EN</button>
+                    <button type="button" class="seg-btn" data-lang="ua">UA</button>
+                </div>
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
-    </nav>
 
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+        <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+            <a href="#projects" class="mobile-link" data-en="Projects" data-ua="Проєкти">Projects</a>
+            <a href="#skills" class="mobile-link" data-en="Skills" data-ua="Навички">Skills</a>
+            <a href="#about" class="mobile-link" data-en="About" data-ua="Про мене">About</a>
+            <a href="#gallery" class="mobile-link" data-en="Gallery" data-ua="Галерея">Gallery</a>
+            <a href="#contact" class="mobile-link" data-en="Contact" data-ua="Контакти">Contact</a>
+        </div>
+    </header>
 
     <main class="container">
+        <!-- HERO -->
         <section id="hero" class="hero">
-            <h1 class="hero-title" data-ua="Привіт — я Михайло." data-en="Hi — I'm Mykhailo."
-                data-ru="Привет — я Михаил.">Привіт — я Михайло.</h1>
-            <p class="hero-sub" data-ua="Fullstack розробник, 17 років." data-en="Fullstack developer, 17 y.o."
-                data-ru="Fullstack разработчик, 17 лет.">Fullstack розробник, 17 років,
-                студент Комп'ютерної інженерії.</p>
-            <div class="tech-stack"
-                style="margin-top: 20px; font-size: 1.5rem; display: flex; gap: 15px; justify-content: center;">
-                <i class="fa-brands fa-node-js" title="Node.js"></i>
-                <i class="fa-brands fa-react" title="React"></i>
-                <i class="fa-brands fa-linux" title="Linux/DevOps"></i>
+            <div class="status-chip">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-en="Kyiv, Ukraine · Open to Fullstack roles" data-ua="Київ, Україна · Відкритий до пропозицій">Kyiv, Ukraine · Open to Fullstack roles</span>
             </div>
-            <a href="#about" class="cta" data-ua="Детальніше" data-en="Learn more" data-ru="Подробнее">Детальніше</a>
+
+            <h1 class="hero-title"
+                data-en="Fullstack developer building production web &amp; SaaS."
+                data-ua="Fullstack-розробник. Створюю вебсервіси та SaaS.">
+                Fullstack developer building production web &amp; SaaS.
+            </h1>
+
+            <p class="hero-lead"
+               data-en="I'm Mykhailo Denysenko — 18 y.o., 3rd-year Computer Engineering student and creator of VIDBIR (90K+ LOC TypeScript SaaS). I work across Node.js, React, PostgreSQL, Redis, RabbitMQ, and Linux/Docker infrastructure."
+               data-ua="Я Михайло Денисенко — 18 років, студент 3 курсу Комп'ютерної інженерії та автор VIDBIR (SaaS на 90K+ рядків TypeScript). Працюю з Node.js, React, PostgreSQL, Redis, RabbitMQ та Linux/Docker інфраструктурою.">
+                I'm Mykhailo Denysenko — 18 y.o., 3rd-year Computer Engineering student and creator of VIDBIR (90K+ LOC TypeScript SaaS). I work across Node.js, React, PostgreSQL, Redis, RabbitMQ, and Linux/Docker infrastructure.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="m3-btn m3-btn-filled">
+                    <span data-en="View projects" data-ua="Дивитись проєкти">View projects</span>
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </a>
+                <a href="https://docs.google.com/document/d/1aWxCrQEPEdeTBCVt4mgi4cyrvnbJYO8bAacyAvH5qec/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="m3-btn m3-btn-tonal">
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    <span data-en="Resume (CV)" data-ua="Резюме (CV)">Resume (CV)</span>
+                </a>
+                <a href="https://github.com/JackMineua" target="_blank" rel="noopener noreferrer" class="m3-btn m3-btn-outlined">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://t.me/jackmineua" target="_blank" rel="noopener noreferrer" class="m3-btn m3-btn-outlined">
+                    <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+                    <span>Telegram</span>
+                </a>
+            </div>
+
+            <div class="metrics-strip">
+                <div class="metric-box">
+                    <span class="metric-num">90.9K</span>
+                    <span class="metric-label" data-en="Lines of TypeScript in VIDBIR" data-ua="Рядків TypeScript у VIDBIR">Lines of TypeScript in VIDBIR</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-num">6+</span>
+                    <span class="metric-label" data-en="Shipped production systems" data-ua="Запущених продакшен-систем">Shipped production systems</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-num">C1</span>
+                    <span class="metric-label" data-en="English proficiency" data-ua="Рівень англійської">English proficiency</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-num">18</span>
+                    <span class="metric-label" data-en="Years old · Kyiv, UA" data-ua="Років · Київ, Україна">Years old · Kyiv, UA</span>
+                </div>
+            </div>
         </section>
 
-        <section id="about" class="card" aria-labelledby="about-title">
-            <h2 id="about-title" data-ua="Про мене" data-en="About" data-ru="Обо мне">Про мене</h2>
-            <p data-ua="Я студент коледжу спеціальності «Комп'ютерна інженерія». Займаюсь Fullstack розробкою. Партнер ТОВ «НафтоРинок» (з 2025 року). <b>Рівень англійської — C1.</b>"
-                data-en="I am a college student studying Computer Engineering. I do Fullstack development. Partner at NaftoRynok LLC (since 2025). <b>English level — C1.</b>"
-                data-ru="Я студент колледжа по специальности «Компьютерная инженерия». Занимаюсь Fullstack разработкой. Партнёр ООО «НефтеРынок» (с 2025 года). <b>Уровень английского — C1.</b>">
-                Я студент коледжу спеціальності «Комп'ютерна інженерія». Займаюсь Fullstack розробкою.
-                Партнер ТОВ «НафтоРинок» (з 2025 року). <b>Рівень англійської — C1.</b></p>
-            <div class="bio-grid">
-                <div class="bio-card card">
-                    <div style="display:inline-flex; align-items:center; gap:8px; justify-content: center;">
-                        <i class="fa-solid fa-flask"></i>
-                        <h3 data-ua="Про досвід" data-en="Experience" data-ru="Опыт">Про досвід</h3>
+        <!-- PROJECTS -->
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="section-head">
+                <h2 id="projects-title" data-en="Projects" data-ua="Проєкти">Projects</h2>
+                <div class="filter-chips" role="tablist" aria-label="Filter projects">
+                    <button type="button" class="filter-chip active" data-filter="all" data-en="All" data-ua="Усі">All</button>
+                    <button type="button" class="filter-chip" data-filter="saas" data-en="SaaS &amp; Web" data-ua="SaaS і Веб">SaaS &amp; Web</button>
+                    <button type="button" class="filter-chip" data-filter="systems" data-en="Mobile &amp; Ecosystems" data-ua="Мобільні та екосистеми">Mobile &amp; Ecosystems</button>
+                </div>
+            </div>
+
+            <!-- FLAGSHIP FEATURED CARD: VIDBIR -->
+            <article class="featured-card" data-category="saas">
+                <div class="featured-body">
+                    <div class="card-meta">
+                        <img src="./assets/vidbir.svg" alt="VIDBIR" class="app-icon">
+                        <span class="pill pill-primary" data-en="Flagship · 2026" data-ua="Флагман · 2026">Flagship · 2026</span>
+                        <span class="pill pill-neutral">90,954 LOC</span>
                     </div>
 
-                    <p data-ua="Досвід створення десктоп-додатків на C#; основний фокус — веб (Node.js, ReactJS, HTML/CSS)."
-                        data-en="Experience with desktop apps in C#; main focus is web (Node.js, ReactJS, HTML/CSS)."
-                        data-ru="Практика создания десктоп-приложений на C#; основной фокус — веб (Node.js, ReactJS, HTML/CSS).">
-                        Досвід створення десктоп-додатків на C#;
-                        основний фокус — веб (Node.js, ReactJS, HTML/CSS).</p>
-                </div>
-                <div class="bio-card card">
-                    <div style="display:inline-flex; align-items:center; gap:8px; justify-content: center;">
-                        <i class="fa-solid fa-users"></i>
-                        <h3 data-ua="Управління спільнотами" data-en="Community Management"
-                            data-ru="Управление сообществами">Управління спільнотами</h3>
+                    <h3 data-en="VIDBIR — Multi-Tenant Contests &amp; Blind Jury SaaS"
+                        data-ua="VIDBIR — SaaS для конкурсів, грантів і «сліпого» журі">
+                        VIDBIR — Multi-Tenant Contests &amp; Blind Jury SaaS
+                    </h3>
+
+                    <p data-en="Complete B2B / EdTech / NGO SaaS platform built across 145 TypeScript files. Includes an 8-block form builder with native PDF/DOCX/XLSX previewing, 3-level RBAC, blind multi-judge scoring with custom criteria and 3 ranking formulas, white-label subdomain portals (*.vidbir.net) with live theme customizer, DUF team profiles, official AI MCP server (8 tools), REST API, RabbitMQ SHA-256 Webhooks, WayForPay billing, support desk, and admin moderation."
+                       data-ua="B2B/EdTech/NGO SaaS-платформа повного циклу на 145 TypeScript-файлах. Конструктор анкет (8 типів блоків + вбудований перегляд PDF/DOCX/XLSX), 3-рівневі права доступу (RBAC), «сліпе» оцінювання журі за критеріями, 3 формули рейтингу, white-label портали (*.vidbir.net) із конструктором дизайну, профілі команд (DUF), нативний AI MCP-сервер (8 інструментів), REST API, Webhooks (SHA-256 + RabbitMQ), оплата WayForPay, тікет-підтримка та модерація.">
+                        Complete B2B / EdTech / NGO SaaS platform built across 145 TypeScript files. Includes an 8-block form builder with native PDF/DOCX/XLSX previewing, 3-level RBAC, blind multi-judge scoring with custom criteria and 3 ranking formulas, white-label subdomain portals (*.vidbir.net) with live theme customizer, DUF team profiles, official AI MCP server (8 tools), REST API, RabbitMQ SHA-256 Webhooks, WayForPay billing, support desk, and admin moderation.
+                    </p>
+
+                    <div class="chips">
+                        <span class="chip">React 19</span>
+                        <span class="chip">TypeScript</span>
+                        <span class="chip">Express 5</span>
+                        <span class="chip">Prisma</span>
+                        <span class="chip">PostgreSQL</span>
+                        <span class="chip">Redis</span>
+                        <span class="chip">RabbitMQ</span>
+                        <span class="chip">MCP Server</span>
+                        <span class="chip">Docker</span>
                     </div>
 
-                    <p data-ua="Досвід модерації та організації великих інтернет-спільнот — чати <b>500+</b> учасників (модерація, організація)."
-                        data-en="Experience moderating and organizing large online communities — chats with <b>500+</b> members."
-                        data-ru="Опыт модерации и организации больших интернет-сообществ — чаты <b>500+</b> участников.">
-                        Досвід модерації та організації великих інтернет-спільнот — чати <b>500+</b> учасників
-                        (модерація,
-                        організація).</p>
+                    <div class="card-actions">
+                        <a href="https://vidbir.net" target="_blank" rel="noopener noreferrer" class="m3-btn m3-btn-filled m3-btn-sm">
+                            <span data-en="Open vidbir.net" data-ua="Відкрити vidbir.net">Open vidbir.net</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="#gallery" class="m3-btn m3-btn-outlined m3-btn-sm">
+                            <span data-en="Screenshots" data-ua="Скріншоти">Screenshots</span>
+                        </a>
+                    </div>
                 </div>
+
+                <div class="featured-media">
+                    <button type="button" class="media-btn" data-lightbox="./assets/gallery/vidbir-judging.png" data-caption-en="VIDBIR — Blind Multi-Judge Scoring & Automated Rating" data-caption-ua="VIDBIR — «Сліпе» оцінювання журі та автоматичний рейтинг">
+                        <img src="./assets/gallery/vidbir-judging.png" alt="VIDBIR judging interface">
+                    </button>
+                </div>
+            </article>
+
+            <!-- PROJECTS GRID -->
+            <div class="projects-grid">
+                <article class="m3-card project-card" data-category="saas">
+                    <div class="card-meta">
+                        <div class="app-tile"><img src="./assets/nafta.svg" alt="NaftoRynok"></div>
+                        <span class="pill pill-neutral">2025 – 2026</span>
+                    </div>
+                    <h3 data-en="Fuel Station of the Year (NaftoRynok)" data-ua="АЗС Року 2025–2026 (ТОВ «НафтоРинок»)">Fuel Station of the Year (NaftoRynok)</h3>
+                    <p data-en="National-scale Telegram survey, analytics, and Live Support system for assessing service quality across Ukraine's largest fuel networks (WOG, OKKO, KLO, Ukrnafta), paired with a dedicated web analytics dashboard."
+                       data-ua="Всеукраїнська екосистема Telegram-ботів для збору анкет, Live-підтримки та аналітики сервісу найбільших мереж АЗС України (WOG, OKKO, KLO, Укрнафта) у зв'язці з вебдашбордом.">
+                        National-scale Telegram survey, analytics, and Live Support system for assessing service quality across Ukraine's largest fuel networks (WOG, OKKO, KLO, Ukrnafta), paired with a dedicated web analytics dashboard.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">Node.js</span>
+                        <span class="chip">Express</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">Telegram API</span>
+                    </div>
+                    <a href="https://azsroku.nefterynok.info" target="_blank" rel="noopener noreferrer" class="text-link">
+                        <span data-en="azsroku.nefterynok.info" data-ua="azsroku.nefterynok.info">azsroku.nefterynok.info</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="m3-card project-card" data-category="systems">
+                    <div class="card-meta">
+                        <div class="app-tile"><img src="./assets/colisium.png" alt="Colisium"></div>
+                        <span class="pill pill-neutral">2026</span>
+                    </div>
+                    <h3 data-en="Colisium — Gaming &amp; Web Ecosystem" data-ua="Colisium — Ігрова та веб-екосистема">Colisium — Gaming &amp; Web Ecosystem</h3>
+                    <p data-en="Unified ecosystem serving 100+ daily visitors: React/Node.js portal (profiles, server stats, wiki, news, organizations), Discord bots, custom Java Minecraft plugins, Discord OAuth 2.0, and lava.top payments."
+                       data-ua="Єдина платформа на 100+ відвідувачів щодня: вебпортал на React/Node.js (профілі, статистика, вікі, новини, організації), Discord-боти, Java-плагіни для Minecraft, Discord OAuth2 та оплата lava.top.">
+                        Unified ecosystem serving 100+ daily visitors: React/Node.js portal (profiles, server stats, wiki, news, organizations), Discord bots, custom Java Minecraft plugins, Discord OAuth 2.0, and lava.top payments.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">React</span>
+                        <span class="chip">Node.js</span>
+                        <span class="chip">Java</span>
+                        <span class="chip">Discord OAuth2</span>
+                    </div>
+                    <a href="https://colisium.net" target="_blank" rel="noopener noreferrer" class="text-link">
+                        <span>colisium.net</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="m3-card project-card" data-category="systems">
+                    <div class="card-meta">
+                        <div class="app-tile icon-tile"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+                        <span class="pill pill-neutral">2026</span>
+                    </div>
+                    <h3 data-en="Taurida Hub — University Mobile App" data-ua="Taurida Hub — Мобільний застосунок ТНУ">Taurida Hub — University Mobile App</h3>
+                    <p data-en="Cross-platform student mobile app for V.I. Vernadsky Taurida National University (Kyiv), developed with React Native (Expo) and integrated with Google OAuth authentication."
+                       data-ua="Кросплатформний мобільний застосунок для студентів Таврійського національного університету ім. В.І. Вернадського (Київ) на React Native (Expo) з Google Auth.">
+                        Cross-platform student mobile app for V.I. Vernadsky Taurida National University (Kyiv), developed with React Native (Expo) and integrated with Google OAuth authentication.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">React Native</span>
+                        <span class="chip">Expo</span>
+                        <span class="chip">Google Auth</span>
+                        <span class="chip">TypeScript</span>
+                    </div>
+                    <span class="muted-meta" data-en="University initiative · In development" data-ua="Університетський проєкт · У розробці">University initiative · In development</span>
+                </article>
+
+                <article class="m3-card project-card" data-category="saas">
+                    <div class="card-meta">
+                        <div class="app-tile icon-tile icon-tile-red"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
+                        <span class="pill pill-neutral">2024 – 2025</span>
+                    </div>
+                    <h3 data-en="Signal CAD — Dispatch Terminal" data-ua="Signal CAD — Диспетчерський термінал">Signal CAD — Dispatch Terminal</h3>
+                    <p data-en="Real-time Computer-Aided Dispatch (CAD/MDT) web application for a GTA V (FiveM) RolePlay community supporting 20+ concurrent officers and dispatchers with Socket.IO sync and Lua LiveMap geolocation."
+                       data-ua="Web-термінал диспетчеризації (CAD/MDT) для RolePlay-спільноти GTA V (FiveM) на 20+ одночасних офіцерів і диспетчерів: синхронізація Socket.IO та LiveMap через Lua.">
+                        Real-time Computer-Aided Dispatch (CAD/MDT) web application for a GTA V (FiveM) RolePlay community supporting 20+ concurrent officers and dispatchers with Socket.IO sync and Lua LiveMap geolocation.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">Node.js</span>
+                        <span class="chip">Socket.IO</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">Lua</span>
+                    </div>
+                    <a href="https://signal.colisium.net" target="_blank" rel="noopener noreferrer" class="text-link">
+                        <span>signal.colisium.net</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="m3-card project-card" data-category="systems">
+                    <div class="card-meta">
+                        <div class="app-tile"><img src="./assets/fox.jpg" alt="Fox"></div>
+                        <span class="pill pill-neutral">TypeScript</span>
+                    </div>
+                    <h3 data-en="Fox — Android Telemetry API" data-ua="Fox — Backend-телеметрія Android">Fox — Android Telemetry API</h3>
+                    <p data-en="TypeScript backend service that ingests and stores real-time Android notifications and live geolocation streams from Tasker via REST endpoints."
+                       data-ua="Backend-сервіс на TypeScript для прийому й збереження сповіщень та геолокації смартфона в реальному часі через архітектуру Tasker.">
+                        TypeScript backend service that ingests and stores real-time Android notifications and live geolocation streams from Tasker via REST endpoints.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">TypeScript</span>
+                        <span class="chip">Node.js</span>
+                        <span class="chip">REST API</span>
+                        <span class="chip">Tasker</span>
+                    </div>
+                    <a href="https://github.com/JackMineua/Fox" target="_blank" rel="noopener noreferrer" class="text-link">
+                        <span data-en="GitHub Repository" data-ua="Репозиторій GitHub">GitHub Repository</span>
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <article class="m3-card project-card" data-category="saas">
+                    <div class="card-meta">
+                        <div class="app-tile"><img src="./assets/wasago.png" alt="Wasago"></div>
+                        <span class="pill pill-neutral">Web</span>
+                    </div>
+                    <h3 data-en="Wasago — Community Portal &amp; Wiki" data-ua="Wasago — Портал та Wiki спільноти">Wasago — Community Portal &amp; Wiki</h3>
+                    <p data-en="Lightweight single-page community website and GitBook-inspired documentation portal built for a Minecraft community using clean HTML, CSS, and JavaScript."
+                       data-ua="Легкий односторінковий портал та Wiki-документація у стилі GitBook для Minecraft-спільноти на чистому HTML, CSS та JavaScript.">
+                        Lightweight single-page community website and GitBook-inspired documentation portal built for a Minecraft community using clean HTML, CSS, and JavaScript.
+                    </p>
+                    <div class="chips">
+                        <span class="chip">HTML5</span>
+                        <span class="chip">CSS3</span>
+                        <span class="chip">JavaScript</span>
+                    </div>
+                    <a href="https://github.com/JackMineua/Wasago-Website" target="_blank" rel="noopener noreferrer" class="text-link">
+                        <span data-en="GitHub Repository" data-ua="Репозиторій GitHub">GitHub Repository</span>
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    </a>
+                </article>
             </div>
         </section>
 
-        <section id="skills" class="card" aria-labelledby="skills-title">
-            <h2 id="skills-title" data-ua="Навички" data-en="Skills" data-ru="Навыки">Навички</h2>
+        <!-- SKILLS -->
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="section-head">
+                <h2 id="skills-title" data-en="Technical skills" data-ua="Технічні навички">Technical skills</h2>
+            </div>
+
             <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="icon-abstract"
-                        style="display:inline-flex; align-items:center; gap:8px; justify-content: center;">
-                        <i class="fa-solid fa-circle-nodes"></i>
-                        <h3 data-ua="Fullstack" data-en="Fullstack" data-ru="Fullstack">Fullstack</h3>
+                <div class="m3-card skill-card">
+                    <h3 data-en="Backend &amp; APIs" data-ua="Backend та API">Backend &amp; APIs</h3>
+                    <div class="chips">
+                        <span class="chip">Node.js</span>
+                        <span class="chip">TypeScript</span>
+                        <span class="chip">Express 5</span>
+                        <span class="chip">Prisma ORM</span>
+                        <span class="chip">REST API</span>
+                        <span class="chip">Socket.IO</span>
+                        <span class="chip">RabbitMQ</span>
+                        <span class="chip">Webhooks (SHA-256)</span>
+                        <span class="chip">MCP Server</span>
+                        <span class="chip">JWT &amp; OAuth 2.0</span>
+                        <span class="chip">WayForPay</span>
                     </div>
-                    <p data-ua="<b>Працюю з Node.js</b> та бібліотеками Express.js, Socket.IO, HTTP/HTTPS, JWT, Multer, cookie, cors, MySQL (а також SQLite). Досвід DevOps — налаштування Linux систем: Nginx, MySQL server, Apache, systemd."
-                        data-en="<b>Work with Node.js</b> and libraries like Express.js, Socket.IO, HTTP/HTTPS, JWT, Multer, cookie, cors, MySQL (and also SQLite). Experience in DevOps — setting up Linux systems: Nginx, MySQL server, Apache, systemd."
-                        data-ru="<b>Работаю с Node.js</b> и библиотеками Express.js, Socket.IO, HTTP/HTTPS, JWT, Multer, cookie, cors, MySQL (а также SQLite). Опыт DevOps — настройка Linux систем: Nginx, MySQL server, Apache, systemd.">
-                        <b>Працюю з Node.js</b> та бібліотеками Express.js, Socket.IO,
-                        HTTP/HTTPS,
-                        JWT, Multer, cookie, cors, MySQL (а також SQLite). Великий досвід DevOps — налаштування Linux
-                        систем: Nginx, MySQL server, Apache, systemd.
+                </div>
+
+                <div class="m3-card skill-card">
+                    <h3 data-en="Frontend &amp; Mobile" data-ua="Frontend та Mobile">Frontend &amp; Mobile</h3>
+                    <div class="chips">
+                        <span class="chip">React 19</span>
+                        <span class="chip">React Native (Expo)</span>
+                        <span class="chip">Vite</span>
+                        <span class="chip">React Router</span>
+                        <span class="chip">Framer Motion</span>
+                        <span class="chip">Recharts</span>
+                        <span class="chip">PDF.js</span>
+                        <span class="chip">Tailwind CSS</span>
+                        <span class="chip">Bootstrap</span>
+                        <span class="chip">HTML5 / CSS3</span>
+                    </div>
+                </div>
+
+                <div class="m3-card skill-card">
+                    <h3 data-en="Databases &amp; DevOps" data-ua="Бази даних і DevOps">Databases &amp; DevOps</h3>
+                    <div class="chips">
+                        <span class="chip">PostgreSQL</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">Redis</span>
+                        <span class="chip">SQLite</span>
+                        <span class="chip">Docker</span>
+                        <span class="chip">Linux (Ubuntu/Debian)</span>
+                        <span class="chip">Nginx / Apache</span>
+                        <span class="chip">Cloudflare</span>
+                        <span class="chip">Oracle Cloud</span>
+                        <span class="chip">Systemd</span>
+                        <span class="chip">Git / GitHub</span>
+                    </div>
+                </div>
+
+                <div class="m3-card skill-card">
+                    <h3 data-en="Desktop &amp; Bots" data-ua="Desktop і боти">Desktop &amp; Bots</h3>
+                    <div class="chips">
+                        <span class="chip">C# / .NET</span>
+                        <span class="chip">WinForms / WPF</span>
+                        <span class="chip">Entity Framework</span>
+                        <span class="chip">Java (Gradle/Maven)</span>
+                        <span class="chip">Lua (FiveM)</span>
+                        <span class="chip">Telegram Bot API</span>
+                        <span class="chip">Discord.js</span>
+                        <span class="chip">Sharp / ExcelJS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="section-head">
+                <h2 id="about-title" data-en="About" data-ua="Про мене">About</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="m3-card about-card">
+                    <div class="about-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                    <h3 data-en="End-to-end engineering" data-ua="Розробка повного циклу">End-to-end engineering</h3>
+                    <p data-en="I handle products from database schema and backend architecture through UI, payment gateways, Linux/Docker deployment, Cloudflare setup, and technical SEO. Studying Computer Engineering (3rd year, V.I. Vernadsky Taurida National University College) and working as Technical Partner at NaftoRynok LLC since 2025."
+                       data-ua="Веду проєкти від схеми БД і бекенд-архітектури до UI, платіжних шлюзів, деплою на Linux/Docker, налаштування Cloudflare і технічного SEO. Навчаюся на 3 курсі «Комп'ютерної інженерії» (коледж ТНУ ім. В.І. Вернадського) та працюю технічним партнером ТОВ «НафтоРинок» з 2025 року.">
+                        I handle products from database schema and backend architecture through UI, payment gateways, Linux/Docker deployment, Cloudflare setup, and technical SEO. Studying Computer Engineering (3rd year, V.I. Vernadsky Taurida National University College) and working as Technical Partner at NaftoRynok LLC since 2025.
                     </p>
                 </div>
-                <div class="skill-card">
-                    <div class="icon-abstract"
-                        style="display:inline-flex; align-items:center; gap:8px; justify-content: center;">
-                        <i class="fa-solid fa-eye"></i>
-                        <h3 data-ua="Frontend" data-en="Frontend" data-ru="Frontend">Фронтенд</h3>
-                    </div>
-                    <p data-ua="<b>Основний фреймворк: ReactJS</b>. HTML, CSS, адаптивна верстка, Bootstrap, Tailwind. JavaScript stock: jQuery, socket.io. Технології захищеної авторизації з Cookie."
-                        data-en="<b>Main framework: ReactJS</b>. HTML, CSS, responsive layout, Bootstrap and Tailwind. JavaScript stock: jQuery, socket.io. Technologies for secure authentication with cookies."
-                        data-ru="<b>Основной фреймворк: ReactJS</b>. HTML, CSS, адаптивная верстка, Bootstrap и Tailwind. JavaScript stock: jQuery, socket.io. Технологии защищенной авторизации с Cookie.">
-                        <b>Основной фреймворк: ReactJS</b>. HTML, CSS, адаптивная верстка, Bootstrap и Tailwind.
-                        JavaScript stock: jQuery,
-                        socket.io. Технології захищеної авторизації з Cookie.
-                    </p>
-                </div>
-                <div class="skill-card">
-                    <div class="icon-abstract"
-                        style="display:inline-flex; align-items:center; gap:8px; justify-content: center;">
-                        <i class="fa-solid fa-display"></i>
-                        <h3 data-ua="Desktop Development" data-en="Desktop Development" data-ru="Desktop Development">
-                            Десктоп</h3>
-                    </div>
-                    <p data-ua="C# / .NET — створення Desktop програм (WinForms). Працюю з WPF, Entity Framework, WebSocket."
-                        data-en="C# / .NET — creating Desktop applications (WinForms). Have experience with WPF, Entity Framework, WebSocket."
-                        data-ru="C# / .NET — создание Desktop приложений (WinForms). Работаю с WPF, Entity Framework, WebSocket.">
-                        C# / .NET — створення Desktop програм (WinForms). Працюю з WPF, Entity Framework,
-                        WebSocket.
+
+                <div class="m3-card about-card">
+                    <div class="about-icon about-icon-green"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+                    <h3 data-en="Leadership &amp; communities" data-ua="Лідерство та спільноти">Leadership &amp; communities</h3>
+                    <p data-en="Founder &amp; CTO of VIDBIR — leading fullstack architecture alongside design, marketing, SMM, and analytics. Experienced in managing online communities of 500+ active members and building Discord/Telegram automation tools. Fluent English (C1 Advanced)."
+                       data-ua="Засновник і CTO платформи VIDBIR — відповідаю за всю інженерію та координацію з дизайном, маркетингом, SMM і фінансовою аналітикою. Маю досвід управління спільнотами на 500+ учасників і створення ботів для Discord/Telegram. Англійська — C1 Advanced.">
+                        Founder &amp; CTO of VIDBIR — leading fullstack architecture alongside design, marketing, SMM, and analytics. Experienced in managing online communities of 500+ active members and building Discord/Telegram automation tools. Fluent English (C1 Advanced).
                     </p>
                 </div>
             </div>
         </section>
 
-        <section id="portfolio" class="card" aria-labelledby="portfolio-title">
-            <h2 id="portfolio-title" data-ua="Портфоліо" data-en="Portfolio" data-ru="Портфолио">Портфоліо</h2>
-            <div class="projects">
-                <article class="project">
-                    <div class="thumb icon-abstract"><img src="./assets/nafta.svg" alt="Nafta project"
-                            class="project-icon" style="width:64px;height:64px;display:block;margin:auto"></div>
-                    <h3 data-ua="Проект: АЗС Року 2025-2026" data-en="Project: Fuel Station of the Year 2025-2026"
-                        data-ru="Проект: АЗС года 2025-2026">
-                        Проект: АЗС Року 2025-2026
-                    </h3>
-                    <p>📌 » <a href="https://azsroku.nefterynok.info" target="_blank">Source</a></p>
-                    <p data-ua="Завдання: створення Telegram-ботів для заповнення, надсилання та аналітики анкет від споживачів задля оцінювання рівня сервісу на АЗС. Аналітика здійснювалася на розробленому мною спеціальному Web-сайті. Проєкт реалізовано на базі Node.js, Express.js, MySQL та node-telegram-bot-api."
-                        data-en="Task: Development of Telegram bots for collecting, submitting, and analyzing customer surveys to evaluate service quality at gas stations. Data analytics were performed via a dedicated website. The project was built using Node.js, Express.js, MySQL, and node-telegram-bot-api."
-                        data-ru="Задача: создание Telegram ботов для заполнения, отправки и аналитики анкет от потребителей для оценки уровня сервиса на АЗС. Аналитика осуществлялась на разработанном мню специальном Web-сайте. Проект реализован на базе Node.js, Express.js, MySQL и node-telegram-bot-api.">
-                        Завдання: створення Telegram-ботів для заповнення, надсилання та аналітики анкет від споживачів
-                        задля оцінювання рівня сервісу на АЗС. Аналітика здійснювалася на розробленому мною спеціальному
-                        Web-сайті. Проєкт реалізовано на базі Node.js, Express.js, MySQL та node-telegram-bot-api.
-                        <br> 123123
-                    </p>
-                </article>
-                <!-- <hr class="art-hr"> -->
-                <article class="project">
-                    <div class="thumb icon-abstract"><img src="./assets/colisium.png" alt="Colisium project"
-                            class="project-icon" style="width:64px;height:64px;display:block;margin:auto;"></div>
-                    <h3 data-ua="Проект: Програмна екосистема для ігрової спільноти (Colisium)"
-                        data-en="Project: Software ecosystem for gaming community (Colisium)"
-                        data-ru="Проект: Программная экосистема для игрового сообщества (Colisium)">
-                        Проект: Програмна екосистема для ігрової спільноти (Colisium)
-                    </h3>
-                    <p>📌 » <a href="https://colisium.net" target="_blank">Source</a></p>
-                    <p data-ua="Програмна екосистема, включаючи в себе вебсайт, Discord бот, API сервіс та внутрішньоігрові Minecraft скрипти (плагіни). Вебсайт включає в себе наявність профілю, статистики гравця та сервера, вікіпедії, новинної стрічки та системи організацій. Написано на JavaScript (ReactJS та NodeJS). Використані технології Discord OAuth2. Підключений спосіб оплати за допомогою API платіжного сервісу lava.top."
-                        data-en="Software ecosystem, including a website, Discord bot, API service, and in-game Minecraft scripts (plugins). The website features player and server profiles, statistics, a wiki, news feed, and an organization system. Built with JavaScript (ReactJS and NodeJS). Utilizes Discord OAuth2 for authentication. Integrated payment method using the lava.top payment service API."
-                        data-ru="Программная экосистема, включающая в себя вебсайт, Discord бот, API сервис и внутриигровые Minecraft скрипты (плагины). Вебсайт включает в себя наличие профиля, статистики игрока и сервера, википедии, новостной ленты и системы организаций. Написано на JavaScript (ReactJS и NodeJS). Использованы технологии Discord OAuth2. Подключен способ оплаты с помощью API платежного сервиса lava.top.">
-                        Програмна екосистема, що включає в себе вебсайт, Discord бот, API сервіс та внутрішньоігрові
-                        Minecraft скрипти (плагіни). Вебсайт включає в себе наявність профілю, статистики гравця та
-                        сервера, вікіпедії, новинної стрічки та системи організацій. Написано на JavaScript (ReactJS та
-                        NodeJS). Використані технології Discord OAuth2. Підключений спосіб оплати за допомогою API
-                        платіжного сервісу lava.top.
-                    </p>
-                </article>
-                <article class="project">
-                    <div class="thumb icon-abstract">
-                        <i class="fa-solid fa-code" style="color:#FF4D4D"></i>
-                    </div>
-                    <h3 data-ua="Проект: Термінал для державних служб США (Signal CAD)"
-                        data-en="Project: Mobile Data Terminal (Signal CAD)"
-                        data-ru="Проект: Терминал для государственных служб США (Signal CAD)">
-                        Проект: Термінал для державних служб США (Signal CAD)
-                    </h3>
-                    <p>📌 » <a href="https://signal.colisium.net" target="_blank">Source</a></p>
-                    <p data-ua="Web-сервіс, створений для Full RolePlay спілки в комп'ютерній грі GTA V (FiveM). Сервіс допомагае збирати усю інформацію з активних офіцерів, громадян, рятувальників, та допомагає организовувати диспетчерам координацію. Сервіс повністю зв'язаний з ігровим сервером (за допомогою LUA скріптів). Є відслідковування знаходження гравців на мапі (технологія LiveMap). Основні технології: Node.js, Express.js, Socket.IO, MySQL, HTML/CSS, JavaScript."
-                        data-en="Web service created for the Full RolePlay community in the computer game GTA V (FiveM). The service helps collect all information from active officers, citizens, rescuers, and helps dispatchers organize coordination. The service is fully integrated with the game server (using LUA scripts). There is player location tracking on the map (LiveMap technology). Main technologies: Node.js, Express.js, Socket.IO, MySQL, HTML/CSS, JavaScript."
-                        data-ru="Web-сервис, созданный для сообщества Full RolePlay в компьютерной игре GTA V (FiveM). Сервис помогает собирать всю информацию от активных офицеров, граждан, спасателей и помогает диспетчерам организовать координацию. Сервис полностью интегрирован с игровым сервером (с использованием LUA скриптов). Есть отслеживание местоположения игроков на карте (технология LiveMap). Основные технологии: Node.js, Express.js, Socket.IO, MySQL, HTML/CSS, JavaScript.">
-                        Web-сервіс, створений для Full RolePlay спілки в комп'ютерній грі GTA V (FiveM). Сервіс
-                        допомагае збирати усю інформацію з активних офіцерів, громадян, рятувальників, та
-                        допомагає организовувати диспетчерам координацію. Сервіс повністю зв'язаний з ігровим сервером
-                        (за допомогою LUA скріптів). Є відслідковування знаходження гравців на мапі (технологія
-                        LiveMap). Основні технології: Node.js, Express.js, Socket.IO, MySQL, HTML/CSS, JavaScript.
-                    </p>
-                </article>
-                <article class="project">
-                    <div class="thumb icon-abstract"><img src="./assets/fox.jpg" alt="Fox project" class="project-icon"
-                            style="width:64px;height:64px;display:block;margin:auto">
-                    </div>
-                    <h3 data-ua="Проект: Керування мобiльным пристроєм (Fox)"
-                        data-en="Project: Remote phone control (Fox)"
-                        data-ru="Проект: Управление мобильным устройством (Fox)">
-                        Проект: Керування мобiльным пристроєм (Fox)
-                    </h3>
-                    <p>📌 » <a href="https://github.com/JackMineua/Fox" target="_blank">Source</a></p>
-                    <p data-ua="Backend сервіс для прийняття API запитів від телефону. Обробляє та зберігає всі сповіщення, а також отримує геолокацію в реальному часі. Створювався для ознайомлення з архітектурою Tasker. Написаний на TypeScript."
-                        data-en="Backend service for receiving API requests from the phone. It processes and saves all notifications, as well as gets real-time geolocation. Created to familiarize with Tasker architecture. Written in TypeScript."
-                        data-ru="Backend сервис для принятия API запросов от телефона. Обрабатывает и сохраняет все уведомления, а также получает геолокацию в реальном времени. Создавался для ознакомления с архитектурой Tasker. Написан на TypeScript.">
-                        Backend сервіс для прийняття API запитів від телефону. Обробляє та зберігає всі сповіщення, а
-                        також отримує геолокацію в реальному часі. Створювався для ознайомлення з архітектурою Tasker.
-                        Написаний на TypeScript.
-                    </p>
-                </article>
-                <article class="project">
-                    <div class="thumb icon-abstract"><img src="./assets/wasago.png" alt="Wasago project"
-                            class="project-icon" style="width:64px;height:64px;display:block;margin:auto">
-                    </div>
-                    <h3 data-ua="Проект: Вебсайт для ігрової спільноти (Wasago)"
-                        data-en="Project: Website for gaming community (Wasago)"
-                        data-ru="Проект: Вебсайт для игрового сообщества (Wasago)">
-                        Проект: Вебсайт для ігрової спільноти (Wasago)
-                    </h3>
-                    <p>📌 » <a href="https://github.com/JackMineua/Wasago-Website" target="_blank">Source</a></p>
-                    <p data-ua="Односторінковий вебсайт ігрового спільноти в відеогрі Minecraft. Дозволяє ознайомитися з основними концептами спільноти, а також включає в себе невелике Wiki (дизайн натхненний GitBook-ом). Реалізований на чистому HTML, CSS, JS."
-                        data-en="A single-page website for a gaming community in the Minecraft video game. It allows users to familiarize themselves with the main concepts of the community and includes a small Wiki (design inspired by GitBook). Implemented in pure HTML, CSS, JS."
-                        data-ru="Одностраничный вебсайт игрового сообщества в видеоигре Minecraft. Позволяет ознакомиться с основными концептами сообщества, а также включает в себя небольшое Wiki (дизайн вдохновлен GitBook-ом). Реализован на чистом HTML, CSS, JS.">
-                        Односторінковий вебсайт ігрової спільноти в відеогрі Minecraft. Дозволяє ознайомитися з
-                        основними концептами спільноти, а також включає в себе невелике Wiki (дизайн натхненний
-                        GitBook-ом). Реалізований на чистому HTML, CSS, JS.
-                    </p>
-                </article>
+        <!-- GALLERY -->
+        <section id="gallery" class="section" aria-labelledby="gallery-title">
+            <div class="section-head">
+                <h2 id="gallery-title" data-en="Gallery" data-ua="Галерея">Gallery</h2>
+                <span class="section-note" data-en="Click any screen to zoom" data-ua="Натисніть, щоб збільшити">Click any screen to zoom</span>
             </div>
-        </section>
 
-        <section id="gallery" class="card" aria-labelledby="gallery-title">
-            <h2 id="gallery-title" data-ua="Галерея робіт" data-en="Gallery of my works" data-ru="Галерея работ">Галерея
-            </h2>
-            <div class="carousel" id="carousel">
-                <button class="carousel-btn prev" aria-label="Назад">
-                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                    <span class="sr-only" data-ua="Назад" data-en="Prev" data-ru="Назад">Назад</span>
+            <div class="gallery-grid">
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/vidbir-hero.png" data-caption-en="VIDBIR — SaaS Landing Page" data-caption-ua="VIDBIR — Головна сторінка">
+                    <img src="./assets/gallery/vidbir-hero.png" alt="VIDBIR landing page" loading="lazy">
+                    <span class="gallery-title" data-en="VIDBIR — Landing" data-ua="VIDBIR — Головна">VIDBIR — Landing</span>
                 </button>
-                <div class="carousel-track-wrapper">
-                    <ul class="carousel-track">
-                        <li class="carousel-slide"><img src="./assets/gallery/8.png" alt="Photo 1"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/7.png" alt="Photo 2"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/6.png" alt="Photo 3"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/5.png" alt="Photo 4"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/1.png" alt="Photo 5"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/2.png" alt="Photo 6"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/4.png" alt="Photo 7"></li>
-                        <li class="carousel-slide"><img src="./assets/gallery/3.png" alt="Photo 8"></li>
-                    </ul>
-                </div>
-                <button class="carousel-btn next" aria-label="Вперед">
-                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                    <span class="sr-only" data-ua="Вперед" data-en="Next" data-ru="Вперед">Вперед</span>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/vidbir-builder.png" data-caption-en="VIDBIR — 8-Block Form Builder" data-caption-ua="VIDBIR — Конструктор анкет">
+                    <img src="./assets/gallery/vidbir-builder.png" alt="VIDBIR form builder" loading="lazy">
+                    <span class="gallery-title" data-en="VIDBIR — Form Builder" data-ua="VIDBIR — Конструктор анкет">VIDBIR — Form Builder</span>
                 </button>
-                <div class="carousel-dots" aria-hidden="false"></div>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/vidbir-appearance.png" data-caption-en="VIDBIR — White-Label Theme Customizer" data-caption-ua="VIDBIR — Конструктор дизайну">
+                    <img src="./assets/gallery/vidbir-appearance.png" alt="VIDBIR theme customizer" loading="lazy">
+                    <span class="gallery-title" data-en="VIDBIR — Theme Customizer" data-ua="VIDBIR — Конструктор дизайну">VIDBIR — Theme Customizer</span>
+                </button>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/vidbir-judging.png" data-caption-en="VIDBIR — Blind Multi-Judge Scoring" data-caption-ua="VIDBIR — «Сліпе» оцінювання журі">
+                    <img src="./assets/gallery/vidbir-judging.png" alt="VIDBIR blind judging" loading="lazy">
+                    <span class="gallery-title" data-en="VIDBIR — Blind Judging" data-ua="VIDBIR — Оцінювання журі">VIDBIR — Blind Judging</span>
+                </button>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/5.png" data-caption-en="Fuel Station of the Year 2026 — Dashboard" data-caption-ua="АЗС Року 2026 — Кабінет">
+                    <img src="./assets/gallery/5.png" alt="Fuel Station of the Year dashboard" loading="lazy">
+                    <span class="gallery-title" data-en="NaftoRynok — Dashboard" data-ua="АЗС Року 2026 — Кабінет">NaftoRynok — Dashboard</span>
+                </button>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/6.png" data-caption-en="Fuel Station of the Year 2026 — Survey Form" data-caption-ua="АЗС Року 2026 — Анкета">
+                    <img src="./assets/gallery/6.png" alt="Fuel Station of the Year form" loading="lazy">
+                    <span class="gallery-title" data-en="NaftoRynok — Survey Form" data-ua="АЗС Року 2026 — Анкета">NaftoRynok — Survey Form</span>
+                </button>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/2.png" data-caption-en="Signal CAD — Real-Time Dispatch Console" data-caption-ua="Signal CAD — Консоль диспетчера">
+                    <img src="./assets/gallery/2.png" alt="Signal CAD dispatch console" loading="lazy">
+                    <span class="gallery-title" data-en="Signal CAD — Dispatch" data-ua="Signal CAD — Диспетчер">Signal CAD — Dispatch</span>
+                </button>
+                <button type="button" class="gallery-card" data-lightbox="./assets/gallery/4.png" data-caption-en="Signal CAD — Incident Coordination" data-caption-ua="Signal CAD — Картка інциденту">
+                    <img src="./assets/gallery/4.png" alt="Signal CAD incident modal" loading="lazy">
+                    <span class="gallery-title" data-en="Signal CAD — Incidents" data-ua="Signal CAD — Інциденти">Signal CAD — Incidents</span>
+                </button>
             </div>
         </section>
 
-        <section id="contact" class="card" aria-labelledby="contact-title">
-            <h2 id="contact-title" data-ua="Контакти" data-en="Contact" data-ru="Контакты">Контакти</h2>
-            <p data-ua="Зв'яжіться зі мною по пошті <b>pausedev12@gmail.com.</b>"
-                data-en="Contact me at <b>pausedev12@gmail.com.</b>"
-                data-ru="Свяжитесь со мной по почте <b>pausedev12@gmail.com</b>.">Зв'яжіться зі мною
-                по пошті <b>pausedev12@gmail.com.</b></p>
+        <!-- CONTACT -->
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="contact-surface">
+                <div class="contact-intro">
+                    <h2 id="contact-title" data-en="Get in touch" data-ua="Контакти">Get in touch</h2>
+                    <p data-en="Open to Fullstack / Backend / Founding Engineer roles and technical partnerships."
+                       data-ua="Відкритий до пропозицій Fullstack / Backend / Founding Engineer та технічного партнерства.">
+                        Open to Fullstack / Backend / Founding Engineer roles and technical partnerships.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <a href="mailto:pausedev12@gmail.com" class="contact-item-main">
+                            <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <span class="contact-val">pausedev12@gmail.com</span>
+                            </div>
+                        </a>
+                        <button type="button" class="icon-btn copy-btn" data-copy="pausedev12@gmail.com" aria-label="Copy email" title="Copy email">
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <a href="https://t.me/jackmineua" target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
+                        <span class="contact-icon"><i class="fa-brands fa-telegram" aria-hidden="true"></i></span>
+                        <div>
+                            <span class="contact-label">Telegram</span>
+                            <span class="contact-val">@jackmineua</span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/JackMineua" target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
+                        <span class="contact-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                        <div>
+                            <span class="contact-label">GitHub</span>
+                            <span class="contact-val">github.com/JackMineua</span>
+                        </div>
+                    </a>
+
+                    <a href="tel:+380688313077" class="contact-item contact-item-link">
+                        <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                        <div>
+                            <span class="contact-label" data-en="Phone" data-ua="Телефон">Phone</span>
+                            <span class="contact-val">+380 68 831 30 77</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer class="footer">
-        <small data-ua="© 2026 Михайло Денисенко" data-en="© 2026 Mykhailo Denysenko"
-            data-ru="© 2026 Михаил Денисенко">© 2026 Михайло Денисенко</small>
+        <div class="footer-inner">
+            <small data-en="© 2026 Mykhailo Denysenko" data-ua="© 2026 Михайло Денисенко">© 2026 Mykhailo Denysenko</small>
+            <div class="footer-links">
+                <a href="https://vidbir.net" target="_blank" rel="noopener noreferrer">VIDBIR</a>
+                <a href="https://github.com/JackMineua" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://docs.google.com/document/d/1aWxCrQEPEdeTBCVt4mgi4cyrvnbJYO8bAacyAvH5qec/edit?tab=t.0" target="_blank" rel="noopener noreferrer" data-en="Resume" data-ua="Резюме">Resume</a>
+            </div>
+        </div>
     </footer>
 
+    <!-- M3 DIALOG LIGHTBOX -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="lightbox-dialog">
+            <div class="lightbox-bar">
+                <span id="lightbox-caption"></span>
+                <div class="lightbox-bar-actions">
+                    <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" class="icon-btn" id="lightbox-next" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 </body>
 
 </html>
